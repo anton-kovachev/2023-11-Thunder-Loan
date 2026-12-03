@@ -19,6 +19,33 @@
   - [Roles](#roles)
   - [Known Issues](#known-issues)
 
+  ## Audit Review Notes
+
+  This branch contains work associated with a detailed security review of the
+  Thunder Loan contracts. The current audit notes report three **high-severity**
+  findings (H-01 to H-03). They are classified as High in the findings; this
+  README does not reclassify them as Critical or represent them as independently
+  verified.
+
+  | Finding | Area | Reported concern |
+  | --- | --- | --- |
+  | H-01 | Upgrade storage layout | An implementation upgrade may read fee configuration from an incompatible storage slot. |
+  | H-02 | Deposit and redemption accounting | Deposit processing may increase the exchange rate without corresponding fee revenue, potentially preventing full redemption. |
+  | H-03 | Flash-loan repayment validation | Balance-based repayment validation may accept token flows other than the intended repayment path, putting liquidity-provider funds at risk. |
+
+  These are reported security concerns, not confirmation that the contracts have
+  been fixed. Suggested remediation themes are to preserve storage compatibility
+  across upgrades, update the exchange rate only when fees are actually earned,
+  and ensure flash-loan completion validates the intended repayment invariant.
+  Any remediation should be reviewed and tested against the complete protocol.
+
+  The review is focused on the in-scope protocol and upgrade path described below.
+  This summary is not an official audit certification, does not guarantee that all
+  vulnerabilities have been found, and should not be treated as a substitute for
+  independent review. Run the project test suite with `forge test` when validating
+  changes; a test command alone does not establish that the reported issues are
+  resolved.
+
 # Contest Details
 
 ### Prize Pool
